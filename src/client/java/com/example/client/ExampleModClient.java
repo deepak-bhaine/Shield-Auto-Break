@@ -1,4 +1,4 @@
-package com.shieldbreaker;
+package com.example;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -36,7 +36,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.UUID;
 
-public final class ShieldBreakerClient implements ClientModInitializer {
+public final class ExampleModClient implements ClientModInitializer {
     public static final String MOD_ID = "shieldbreaker";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
@@ -63,12 +63,10 @@ public final class ShieldBreakerClient implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(this::onTick);
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,
-                Identifier.fromNamespaceAndPath(MOD_ID, "indicator"), ShieldBreakerClient::renderHud);
+                Identifier.fromNamespaceAndPath(MOD_ID, "indicator"), ExampleModClient::renderHud);
 
         LOGGER.info("Shield Breaker loaded (sword slot {}, axe slot {})", config.swordSlot, config.axeSlot);
     }
-
-    // ---------------------------------------------------------------- keys / tick
 
     private void onTick(Minecraft client) {
         try {
@@ -116,8 +114,6 @@ public final class ShieldBreakerClient implements ClientModInitializer {
         }
     }
 
-    // ---------------------------------------------------------------- HUD
-
     private static void renderHud(GuiGraphics graphics, DeltaTracker tickCounter) {
         try {
             if (controller == null || config == null || !config.enabled || !config.showHud) return;
@@ -154,8 +150,6 @@ public final class ShieldBreakerClient implements ClientModInitializer {
             LOGGER.error("Shield Breaker HUD render failed", e);
         }
     }
-
-    // ---------------------------------------------------------------- config
 
     static final class Config {
         private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -210,8 +204,6 @@ public final class ShieldBreakerClient implements ClientModInitializer {
             return Math.max(min, Math.min(max, v));
         }
     }
-
-    // ---------------------------------------------------------------- logic
 
     static final class Controller {
         enum Status { NONE, BLOCKING, AXE_ACTIVE, SHIELD_DOWN }
@@ -418,4 +410,4 @@ public final class ShieldBreakerClient implements ClientModInitializer {
             return entity.isBlocking() && entity.getUseItem().is(Items.SHIELD);
         }
     }
-			}
+				}
